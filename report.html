@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>操作记录</title>
+  <link rel="stylesheet" href="report.css?v=search37">
+  <script>
+    try {
+      if (localStorage.getItem("nav-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+      const savedSkin = localStorage.getItem("nav-skin");
+      document.documentElement.dataset.skin = savedSkin && savedSkin !== "dusk" ? savedSkin : "classic";
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <div class="bg"></div>
+  <header>
+    <p class="eyebrow">Personal Start</p>
+    <h1>操作记录</h1>
+    <p class="subtitle">模块使用、书签访问与家庭记账，数据保存在本地。</p>
+    <a class="home-link" href="./">返回导航</a>
+  </header>
+  <main>
+    <div class="toolbar">
+      <div class="range-tabs" role="tablist">
+        <button type="button" class="range-btn is-active" data-range="7">近 7 天</button>
+        <button type="button" class="range-btn" data-range="30">近 30 天</button>
+        <button type="button" class="range-btn" data-range="custom">自定义</button>
+      </div>
+      <form id="custom-range" class="custom-range" hidden>
+        <label>从 <input id="from-date" type="date" required></label>
+        <label>到 <input id="to-date" type="date" required></label>
+        <button type="submit" class="btn primary">查看</button>
+      </form>
+    </div>
+    <p id="report-error" class="report-error" hidden>统计暂时读不到，请确认服务在运行</p>
+    <p id="report-empty" class="report-empty" hidden>这段时间还没有操作记录</p>
+    <section class="chart-card timeline-card">
+      <h2>操作时间线</h2>
+      <div id="event-timeline" class="event-timeline"></div>
+    </section>
+    <section class="chart-card">
+      <h2>每日模块使用</h2>
+      <canvas id="module-chart" width="960" height="280"></canvas>
+    </section>
+    <section class="chart-card">
+      <h2>每日书签访问</h2>
+      <canvas id="visit-chart" width="960" height="280"></canvas>
+    </section>
+    <section class="chart-card">
+      <h2>访问 Top 10 站点</h2>
+      <canvas id="top-chart" width="960" height="360"></canvas>
+    </section>
+    <section class="chart-card">
+      <h2>家庭记账</h2>
+      <div class="ledger-summary">
+        <div class="ledger-sum income"><span>收入</span><strong id="ledger-income">¥0.00</strong></div>
+        <div class="ledger-sum expense"><span>支出</span><strong id="ledger-expense">¥0.00</strong></div>
+        <div class="ledger-sum balance"><span>结余</span><strong id="ledger-balance">¥0.00</strong></div>
+      </div>
+      <div class="chart-legend">
+        <span class="leg income">收入</span>
+        <span class="leg expense">支出</span>
+      </div>
+      <canvas id="ledger-day-chart" width="960" height="280"></canvas>
+    </section>
+    <section class="chart-card">
+      <h2>记账渠道</h2>
+      <canvas id="ledger-channel-chart" width="960" height="280"></canvas>
+    </section>
+    <div class="chart-grid">
+      <section class="chart-card">
+        <h2>支出分类</h2>
+        <canvas id="ledger-expense-chart" width="960" height="280"></canvas>
+      </section>
+      <section class="chart-card">
+        <h2>收入分类</h2>
+        <canvas id="ledger-income-chart" width="960" height="280"></canvas>
+      </section>
+    </div>
+  </main>
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+  <script src="report.js?v=search45"></script>
+</body>
+</html>

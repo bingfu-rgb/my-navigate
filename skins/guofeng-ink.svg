@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f1e6"/>
+      <stop offset="42%" stop-color="#efe6d4"/>
+      <stop offset="100%" stop-color="#e4d7c2"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4efe6" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#f4efe6" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#efe6d4" stop-opacity=".7"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="30%" cy="18%" r="70%">
+      <stop offset="0%" stop-color="#d9cbb3" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#d9cbb3" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur8" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="blur14" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.78  0 0 0 0 0.68  0 0 0 .18 0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#wash)"/>
+  <g opacity=".18" filter="url(#paper)">
+    <rect width="1600" height="900" fill="#cbb894"/>
+  </g>
+  <g fill="#8a7a64" opacity=".22" filter="url(#blur14)">
+    <path d="M-40 430 C180 360 280 390 420 340 C560 290 680 250 860 280 C1040 310 1180 240 1380 270 C1500 290 1620 250 1680 280 L1680 520 L-40 520Z"/>
+  </g>
+  <g fill="#6e6456" opacity=".28" filter="url(#blur8)">
+    <path d="M40 470 C220 400 340 430 500 380 C680 320 820 360 980 330 C1160 296 1320 350 1600 310 L1600 560 L40 560Z"/>
+  </g>
+  <g fill="#4d463c" opacity=".38" filter="url(#ink)">
+    <path d="M-20 560 C140 500 250 530 390 490 C540 446 650 500 820 470 C990 440 1120 500 1290 460 C1420 430 1560 470 1640 450 L1640 720 L-20 720Z"/>
+  </g>
+  <g fill="#2c2924" opacity=".55" filter="url(#ink)">
+    <path d="M-30 640 C90 590 190 620 320 580 C470 532 590 600 760 570 C930 540 1060 610 1240 575 C1380 548 1510 600 1660 570 L1660 900 L-30 900Z"/>
+  </g>
+  <g fill="#1c1915" opacity=".72">
+    <path d="M-20 760 C80 720 170 745 280 710 C410 668 520 740 680 705 C840 670 960 750 1140 720 C1280 696 1410 750 1620 720 L1620 900 L-20 900Z"/>
+  </g>
+  <g fill="none" stroke="#2a2620" stroke-width="2.2" stroke-linecap="round" opacity=".7">
+    <path d="M180 690 C210 640 250 610 270 560"/>
+    <path d="M270 610 C300 590 340 600 360 640"/>
+    <path d="M250 630 C230 650 200 670 170 690"/>
+    <path d="M1280 700 C1310 650 1360 620 1390 560"/>
+    <path d="M1380 620 C1420 600 1460 630 1480 670"/>
+  </g>
+  <g fill="#1c1915" opacity=".8">
+    <ellipse cx="210" cy="708" rx="18" ry="7"/>
+    <ellipse cx="250" cy="714" rx="12" ry="5"/>
+    <ellipse cx="1340" cy="716" rx="16" ry="6"/>
+    <ellipse cx="1388" cy="722" rx="10" ry="4"/>
+  </g>
+  <g fill="#2a2620" opacity=".65">
+    <rect x="980" y="668" width="22" height="16" rx="1"/>
+    <path d="M972 668 h38 l-6 -10 h-26z"/>
+    <rect x="988" y="674" width="6" height="10"/>
+  </g>
+  <g fill="#1c1915" opacity=".7">
+    <path d="M620 742 c18 -6 42 -4 54 6 c-16 4 -38 6 -54 2z"/>
+    <path d="M646 738 v-8"/>
+    <path d="M640 732 h14"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#mist)"/>
+</svg>

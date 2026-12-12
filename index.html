@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的导航</title>
+  <link rel="stylesheet" href="styles.css?v=search132">
+  <script>
+    try {
+      if (localStorage.getItem("nav-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+      const savedSkin = localStorage.getItem("nav-skin");
+      document.documentElement.dataset.skin = savedSkin && savedSkin !== "dusk" ? savedSkin : "classic";
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="top-tools">
+    <div class="top-tools-left">
+    <a href="report.html" class="report-toggle" target="_blank" rel="noopener noreferrer" aria-label="报表" title="报表">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="13" width="3.2" height="7" rx="0.7" fill="currentColor"/>
+        <rect x="10.4" y="8" width="3.2" height="12" rx="0.7" fill="currentColor"/>
+        <rect x="16.8" y="4.5" width="3.2" height="15.5" rx="0.7" fill="currentColor"/>
+      </svg>
+    </a>
+    <button type="button" id="todo-toggle" class="todo-toggle" aria-label="待办" title="待办">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="3.5" width="16" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8 8.2h8M8 12h8M8 15.8h5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M7.2 8.2l1.4 1.4 2.4-2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="todo-count" class="todo-count">0</span>
+    </button>
+    <button type="button" id="calendar-toggle" class="calendar-toggle" aria-label="日历" title="日历">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8 3.6v3.2M16 3.6v3.2M3.5 9.4h17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <rect x="7" y="12" width="3" height="3" rx="0.6" fill="currentColor"/>
+        <rect x="14" y="12" width="3" height="3" rx="0.6" fill="currentColor"/>
+      </svg>
+    </button>
+    </div>
+    <div class="top-tools-right">
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="关灯" title="关灯">
+      <svg class="theme-icon theme-icon-bulb" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="bulb-glow" d="M12 3.2a6.3 6.3 0 0 0-3.2 11.7c.4.8.8 1.7.8 2.6h4.8c0-.9.4-1.8.8-2.6A6.3 6.3 0 0 0 12 3.2z"/>
+        <path class="bulb-body" d="M9 18.6h6M10 21h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="bulb-outline" d="M12 3.2a6.3 6.3 0 0 0-3.2 11.7c.4.8.8 1.7.8 2.6h4.8c0-.9.4-1.8.8-2.6A6.3 6.3 0 0 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+    <div id="fun-menu" class="fun-menu">
+      <button type="button" id="fun-toggle" class="fun-toggle" aria-label="娱乐" title="娱乐" aria-expanded="false" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.4" y="8.2" width="17.2" height="9.6" rx="4.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M8 13h3.2M9.6 11.4v3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="15.1" cy="12.2" r="0.95" fill="currentColor"/>
+          <circle cx="17.1" cy="14.2" r="0.95" fill="currentColor"/>
+        </svg>
+      </button>
+      <div id="fun-menu-list" class="fun-menu-list" hidden>
+        <button type="button" id="music-toggle" class="fun-menu-item music-toggle" aria-label="背景音乐" title="背景音乐">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6.4l9-2v11.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6.8" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="15.8" cy="15.6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+          <span>背景音乐</span>
+        </button>
+        <button type="button" id="video-toggle" class="fun-menu-item video-toggle" aria-label="本地视频" title="本地视频">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor"/>
+          </svg>
+          <span>本地视频</span>
+        </button>
+        <button type="button" id="book-toggle" class="fun-menu-item book-toggle" aria-label="小说阅读" title="小说阅读">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2c2.2-1 4.6-1 6.8 0v13.2c-2.2-1-4.6-1-6.8 0zM19.5 5.2c-2.2-1-4.6-1-6.8 0v13.2c2.2-1 4.6-1 6.8 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span>小说阅读</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-menu" class="life-menu">
+      <button type="button" id="life-toggle" class="life-toggle" aria-label="生活" title="生活" aria-expanded="false" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.6 11.2L12 4.8l7.4 6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.4 10.6V19h11.2v-8.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M10 19v-5.2h4V19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div id="life-menu-list" class="life-menu-list" hidden>
+        <button type="button" id="diary-toggle" class="life-menu-item diary-toggle" aria-label="图文日记" title="图文日记">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 4.6h10.4L19 8.2v11.2H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M8.2 9.4h7.4M8.2 12.6h7.4M8.2 15.8h4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>图文日记</span>
+        </button>
+        <button type="button" id="ledger-toggle" class="life-menu-item ledger-toggle" aria-label="家庭记账" title="家庭记账">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.6" y="6.2" width="16.8" height="12.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.6 10.2h16.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="16.2" cy="14.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>家庭记账</span>
+        </button>
+        <button type="button" id="asset-toggle" class="life-menu-item asset-toggle" aria-label="我的资产" title="我的资产">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.6 9.2h14.8v9.4H4.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M8 9.2V6.8c0-2.2 8-2.2 8 0v2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 12.4v3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>我的资产</span>
+        </button>
+        <button type="button" id="chore-toggle" class="life-menu-item chore-toggle" aria-label="家务管理" title="家务管理">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 18.4h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M7.2 18.4V8.6l4.8-3.2 4.8 3.2v9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10 18.4v-5.2h4v5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span>家务管理</span>
+        </button>
+        <button type="button" id="family-toggle" class="life-menu-item family-toggle" aria-label="家人管理" title="家人管理">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8.2" cy="8.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="15.8" cy="8.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M4.6 18.2c.4-3 2.3-4.6 3.6-4.6s3.2 1.6 3.6 4.6M12.2 18.2c.4-3 2.3-4.6 3.6-4.6s3.2 1.6 3.6 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>家人管理</span>
+        </button>
+        <button type="button" id="relative-toggle" class="life-menu-item relative-toggle" aria-label="亲友管理" title="亲友管理">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M6.4 18.2c.6-3.4 2.8-5.2 5.6-5.2s5 1.8 5.6 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="6.4" cy="9.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="17.6" cy="9.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>亲友管理</span>
+        </button>
+      </div>
+    </div>
+    <div id="tools-menu" class="tools-menu">
+      <button type="button" id="tools-toggle" class="tools-toggle" aria-label="工具" title="工具" aria-expanded="false" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="13.6" y="4.2" width="6.2" height="6.2" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="4.2" y="13.6" width="6.2" height="6.2" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M16.7 13.6v6.2M13.6 16.7h6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="tools-menu-list" class="tools-menu-list" hidden>
+        <button type="button" id="calc-toggle" class="tools-menu-item calc-toggle" aria-label="计算器" title="计算器">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="3.6" width="15" height="16.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="7" y="6.2" width="10" height="3.2" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 12.4h1.6M12.2 12.4h1.6M16.4 12.4h1.6M8 15.2h1.6M12.2 15.2h1.6M16.4 15.2h1.6M8 18h1.6M12.2 18h1.6M16.4 18h1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>计算器</span>
+        </button>
+        <button type="button" id="unit-toggle" class="tools-menu-item unit-toggle" aria-label="单位换算" title="单位换算">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 7h7.2M7 12h4.4M7 17h7.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M16.2 5.6l4.2 4.2-4.2 4.2M19.6 9.8H14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.2 14.2l4.2 4.2-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>单位换算</span>
+        </button>
+        <button type="button" id="timer-toggle" class="tools-menu-item timer-toggle" aria-label="计时器" title="计时器与倒计时">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="13" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 13V9.4M12 13l3.1 2.1M9.4 4.4h5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>计时器</span>
+        </button>
+        <button type="button" id="coin-toggle" class="tools-menu-item coin-toggle" aria-label="抛硬币" title="抛硬币">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="7.4" ry="7.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 7.6v8.8M9.4 10.2h5.2c.9 0 1.6.7 1.6 1.6s-.7 1.6-1.6 1.6H9.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>抛硬币</span>
+        </button>
+        <button type="button" id="idiom-toggle" class="tools-menu-item idiom-toggle" aria-label="成语接龙" title="成语接龙">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.6" y="6.2" width="7.4" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13" y="6.2" width="7.4" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="3.6" y="13.2" width="7.4" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13" y="13.2" width="7.4" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M11 8.5h2M11 15.5h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>成语接龙</span>
+        </button>
+        <button type="button" id="zodiac-toggle" class="tools-menu-item zodiac-toggle" aria-label="生肖查询" title="生肖查询">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 6.8v1.8M17.2 12h-1.8M12 17.2v-1.8M6.8 12h1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span>生肖查询</span>
+        </button>
+        <button type="button" id="qr-toggle" class="tools-menu-item qr-toggle" aria-label="二维码制作" title="二维码制作">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.6" y="3.6" width="7.2" height="7.2" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13.2" y="3.6" width="7.2" height="7.2" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="3.6" y="13.2" width="7.2" height="7.2" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M14.2 13.2h2.4v2.4H14.2zM18 13.2h2.4v2.4H18zM14.2 17.2h2.4v2.4H14.2zM18 18.4h2.4v1.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span>二维码制作</span>
+        </button>
+        <button type="button" id="kinship-toggle" class="tools-menu-item kinship-toggle" aria-label="亲戚称呼计算器" title="亲戚称呼计算器">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8.2" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="15.8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M4.8 18.2c.5-3.1 2.2-4.8 3.4-4.8s2.9 1.7 3.4 4.8M12.4 18.2c.5-3.1 2.2-4.8 3.4-4.8s2.9 1.7 3.4 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>亲戚称呼</span>
+        </button>
+        <button type="button" id="whiteboard-toggle" class="tools-menu-item whiteboard-toggle" aria-label="白板" title="白板">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.4" y="4.2" width="17.2" height="13.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8.2 16.4l8.6-8.6 1.7 1.7-8.6 8.6H8.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>白板</span>
+        </button>
+      </div>
+    </div>
+    <div id="settings-menu" class="settings-menu">
+      <button type="button" id="settings-toggle" class="settings-toggle" aria-label="系统设置" title="系统设置" aria-expanded="false" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div id="settings-menu-list" class="settings-menu-list" hidden>
+        <button type="button" id="skin-toggle" class="settings-menu-item skin-toggle" aria-label="换肤" title="换肤">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.4a8.6 8.6 0 1 0 0 17.2 3.2 3.2 0 0 0 1.2-6.2 3.2 3.2 0 0 1 1.2-6.1A8.6 8.6 0 0 0 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="8.2" cy="9.2" r="1.05" fill="currentColor"/>
+            <circle cx="7.6" cy="13.4" r="1.05" fill="currentColor"/>
+            <circle cx="10.8" cy="16.2" r="1.05" fill="currentColor"/>
+            <circle cx="15.6" cy="9.6" r="1.05" fill="currentColor"/>
+          </svg>
+          <span>换肤</span>
+        </button>
+        <button type="button" id="help-toggle" class="settings-menu-item help-toggle" aria-label="帮助" title="帮助">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.2.9-1.2 1.8M12 16.7v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>帮助</span>
+        </button>
+        <button type="button" id="about-toggle" class="settings-menu-item about-toggle" aria-label="关于" title="关于">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 11.2v5.2M12 8.2v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>关于</span>
+        </button>
+      </div>
+    </div>
+    <button type="button" id="weather-widget" class="weather-widget" aria-label="天气" title="天气">
+      <span id="weather-icon" class="weather-glyph" aria-hidden="true"></span>
+      <span id="weather-temp" class="weather-temp">--°</span>
+    </button>
+    </div>
+  </div>
+  <header>
+    <div class="header-inner">
+      <p class="eyebrow">Personal Start</p>
+      <h1>我的导航</h1>
+      <p class="subtitle">三个分类，收藏常用站点。<span class="subtitle-local">数据保存在本地</span>。</p>
+      <div class="search-panel">
+        <div id="search-switch" class="search-switch" data-mode="site">
+          <button type="button" id="site-search-btn" class="search-mag search-mag-left" aria-label="站内搜索" title="站内搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="search-stage">
+            <div class="search-pane pane-site">
+              <input id="bookmark-search" type="text" placeholder="搜索书签或功能，例如：计算器、白板、记账" autocomplete="off">
+            </div>
+            <form id="web-search-form" class="search-pane pane-web">
+              <div id="web-search-box" class="web-box engine-baidu">
+                <div class="engine-select">
+                  <button type="button" id="engine-toggle" class="engine-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <img id="engine-toggle-icon" class="engine-icon" alt="">
+                    <span id="engine-toggle-name">百度</span>
+                    <span class="engine-caret"></span>
+                  </button>
+                  <ul id="engine-menu" class="engine-menu" hidden></ul>
+                </div>
+                <div class="web-input-wrap">
+                  <img id="web-input-icon" class="engine-icon" alt="">
+                  <input id="web-search" type="text" maxlength="256" placeholder="输入关键词搜索" autocomplete="off">
+                </div>
+                <button type="submit" id="web-submit" class="web-submit">百度一下</button>
+              </div>
+            </form>
+          </div>
+          <button type="button" id="web-search-btn" class="search-mag search-mag-right" aria-label="站外搜索" title="站外搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="board" class="board"></main>
+
+  <aside id="holiday-widget" class="holiday-widget" aria-label="节日提醒">
+    <div class="holiday-head">
+      <div>
+        <p class="holiday-kicker">Upcoming</p>
+        <h2>节日提醒</h2>
+      </div>
+      <div class="holiday-actions">
+        <button type="button" id="holiday-preview" class="holiday-preview" aria-label="预览" title="预览">预览</button>
+        <button type="button" id="holiday-min" class="holiday-min" aria-label="最小化" title="最小化">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <ul id="holiday-list" class="holiday-list"></ul>
+    <button type="button" id="holiday-expand" class="holiday-expand" aria-label="展开节日提醒" hidden></button>
+  </aside>
+
+  <dialog id="bookmark-dialog">
+    <form id="bookmark-form" method="dialog">
+      <h2 id="dialog-title">新增书签</h2>
+      <p id="dialog-category" class="dialog-category"></p>
+      <label class="suggest-field">
+        名称
+        <input id="field-name" type="text" maxlength="40" required placeholder="例如：MDN" autocomplete="off">
+        <ul id="name-suggest" class="suggest-list" hidden></ul>
+      </label>
+      <label>
+        地址
+        <input id="field-url" type="url" required placeholder="https://">
+      </label>
+      <label>
+        简介
+        <textarea id="field-desc" maxlength="80" required placeholder="一句话说明这个站点"></textarea>
+      </label>
+      <p id="form-error" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="cancel-btn">取消</button>
+        <button type="submit" class="btn primary" id="save-btn">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog">
+    <form id="delete-form" method="dialog">
+      <h2>删除书签</h2>
+      <p id="delete-message" class="delete-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="delete-cancel-btn">取消</button>
+        <button type="submit" class="btn danger" id="delete-confirm-btn">确认删除</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog">
+    <form id="confirm-form" method="dialog">
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-message" class="delete-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="confirm-cancel-btn">取消</button>
+        <button type="submit" class="btn danger" id="confirm-ok-btn" value="ok">确认</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="restore-dialog">
+    <form id="restore-form" method="dialog">
+      <h2>恢复书签</h2>
+      <p id="restore-category" class="dialog-category"></p>
+      <label class="restore-all" id="restore-all-wrap" hidden>
+        <input id="restore-all" type="checkbox">
+        全选
+      </label>
+      <ul id="restore-list" class="restore-list"></ul>
+      <p id="restore-empty" class="empty" hidden>这个分类还没有可恢复的书签。</p>
+      <p id="restore-error" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="restore-cancel-btn">取消</button>
+        <button type="submit" class="btn primary" id="restore-confirm-btn">恢复所选</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="weather-dialog">
+    <div class="weather-panel">
+      <div class="weather-search">
+        <input id="weather-city" type="text" placeholder="搜索城市，例如：上海" autocomplete="off">
+        <ul id="weather-city-list" class="weather-city-list" hidden></ul>
+      </div>
+      <div id="weather-hot-cities" class="weather-hot-cities"></div>
+      <h2 id="weather-city-name">天气</h2>
+      <p id="weather-now" class="weather-now">正在获取天气...</p>
+      <ul id="weather-days" class="weather-days"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="weather-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="holiday-dialog">
+    <div class="holiday-panel">
+      <h2>未来三年节日</h2>
+      <ul id="holiday-preview-list" class="holiday-preview-list"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="holiday-preview-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="todo-dialog">
+    <div class="todo-panel">
+      <h2>待办日程</h2>
+      <p class="todo-hint">显示还未开始的闹钟、播报，以及当天未完成的签到</p>
+      <ul id="todo-list" class="todo-list"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="todo-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="calendar-dialog">
+    <div class="cal-panel">
+      <div class="cal-toolbar">
+        <button type="button" id="cal-prev" class="cal-nav" aria-label="上个月">‹</button>
+        <h2 id="cal-title">日历</h2>
+        <button type="button" id="cal-next" class="cal-nav" aria-label="下个月">›</button>
+      </div>
+      <p class="cal-hint">单击查看当天，连点两次或点下方「添加日程」可新建闹钟/播报</p>
+      <div id="cal-weekdays" class="cal-weekdays"></div>
+      <div id="cal-grid" class="cal-grid"></div>
+      <div class="cal-checkin">
+        <div class="cal-checkin-info">
+          <span class="cal-checkin-points">积分 <strong id="cal-points">0</strong></span>
+          <span id="cal-checkin-status" class="cal-checkin-status">今日未签到</span>
+        </div>
+        <button type="button" class="btn primary" id="cal-checkin-btn">签到 +1</button>
+      </div>
+      <div id="cal-detail" class="cal-detail"></div>
+      <form id="cal-form" class="cal-form" hidden>
+        <h3 id="cal-form-title">添加日程</h3>
+        <label>
+          日期
+          <input id="cal-form-date" type="text" readonly>
+        </label>
+        <label>
+          开始时间
+          <input id="cal-form-time" type="time" required>
+        </label>
+        <label>
+          类型
+          <select id="cal-form-type">
+            <option value="alarm">定时闹钟</option>
+            <option value="broadcast">播报信息</option>
+          </select>
+        </label>
+        <label id="cal-duration-wrap">
+          持续时间（分钟）
+          <input id="cal-form-duration" type="number" min="1" max="120" value="3">
+        </label>
+        <p id="cal-duration-hint" class="cal-form-hint">结束时间：--</p>
+        <label>
+          重复遍数
+          <input id="cal-form-repeats" type="number" min="1" max="30" value="3">
+        </label>
+        <label>
+          标题
+          <input id="cal-form-name" type="text" maxlength="40" required placeholder="例如：起床闹钟">
+        </label>
+        <label>
+          内容
+          <textarea id="cal-form-message" maxlength="120" placeholder="闹钟备注或要播报的内容"></textarea>
+        </label>
+        <p id="cal-form-error" class="form-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="cal-form-cancel">取消</button>
+          <button type="submit" class="btn primary" id="cal-form-save">保存日程</button>
+        </div>
+      </form>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="calendar-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="music-dialog">
+    <div class="music-panel">
+      <h2>背景音乐</h2>
+      <p class="music-hint">选择本机音乐文件，播放列表只保存在本机浏览器中</p>
+      <input id="music-input" type="file" accept="audio/*" multiple hidden>
+      <button type="button" class="btn primary music-pick" id="music-pick">选择本地音乐</button>
+      <input id="music-search" class="media-search" type="search" placeholder="搜索音乐名称" autocomplete="off">
+      <ul id="music-list" class="music-list"></ul>
+      <p id="music-empty" class="empty" hidden>还没有音乐，点击上方按钮添加本地音乐。</p>
+      <p id="music-no-match" class="empty" hidden>没有匹配的音乐。</p>
+      <div id="music-clone" class="music-clone" hidden>
+        <h3>制作同款音乐</h3>
+        <div class="music-clone-current">
+          <span class="diary-label">当前音乐</span>
+          <p id="music-clone-src-name" class="music-clone-src-name"></p>
+          <span class="diary-label">当前歌词</span>
+          <pre id="music-clone-src-lyrics" class="music-clone-src-lyrics"></pre>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">新的音乐名称</span>
+          <input id="music-clone-name" type="text" maxlength="80" placeholder="输入新的音乐名称" autocomplete="off">
+        </label>
+        <label class="diary-field">
+          <span class="diary-label">新的歌词</span>
+          <textarea id="music-clone-lyrics" maxlength="4000" placeholder="输入新的歌词"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="music-clone-cancel">取消</button>
+          <button type="button" class="btn primary" id="music-clone-run">同款制作</button>
+        </div>
+        <p id="music-clone-status" class="music-clone-status" hidden></p>
+      </div>
+      <div id="music-lyrics" class="music-clone" hidden>
+        <h3>歌曲歌词</h3>
+        <div class="music-clone-current">
+          <span class="diary-label">当前音乐</span>
+          <p id="music-lyrics-name" class="music-clone-src-name"></p>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">歌词</span>
+          <textarea id="music-lyrics-text" maxlength="8000" placeholder="可粘贴歌词，或从歌曲提取、全网搜索"></textarea>
+        </label>
+        <div class="music-lyrics-tools" id="music-lyrics-tools">
+          <button type="button" class="btn ghost" id="music-lyrics-extract">从歌曲提取</button>
+          <button type="button" class="btn ghost" id="music-lyrics-search">全网搜索歌词</button>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="music-lyrics-cancel">取消</button>
+          <button type="button" class="btn primary" id="music-lyrics-save">保存歌词</button>
+        </div>
+        <p id="music-lyrics-status" class="music-clone-status" hidden></p>
+      </div>
+      <p id="music-error" class="form-error" hidden></p>
+      <div class="music-player" id="music-player" hidden>
+        <div class="music-now">
+          <span id="music-now-name" class="music-now-name">未播放</span>
+          <span id="music-now-time" class="music-now-time">0:00 / 0:00</span>
+        </div>
+        <input id="music-seek" class="music-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+        <div class="music-buttons">
+          <button type="button" id="music-prev" class="music-btn" aria-label="上一首">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6v12l-9-6z" fill="currentColor"/>
+              <rect x="5.4" y="5.6" width="2.2" height="12.8" rx="0.7" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" id="music-play" class="music-btn music-play" aria-label="播放">
+            <svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.4l11 6.6-11 6.6z" fill="currentColor"/>
+            </svg>
+            <svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7.6" y="5.4" width="3.4" height="13.2" rx="0.9" fill="currentColor"/>
+              <rect x="13" y="5.4" width="3.4" height="13.2" rx="0.9" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" id="music-next" class="music-btn" aria-label="下一首">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6v12l9-6z" fill="currentColor"/>
+              <rect x="16.4" y="5.6" width="2.2" height="12.8" rx="0.7" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" id="music-loop" class="music-mode" title="循环模式：列表循环">列表循环</button>
+        </div>
+        <div class="music-volume">
+          <svg class="music-vol-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.4h3.2l4.2-3.4v11.9L7.2 14.6H4z" fill="currentColor"/>
+            <path d="M14.8 9.2a4.6 4.6 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="music-clear">清空列表</button>
+        <button type="button" class="btn ghost" id="music-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="video-dialog">
+    <div class="music-panel">
+      <h2>本地视频</h2>
+      <p class="music-hint">选择本机视频文件，列表只保存在本机浏览器中</p>
+      <input id="video-input" type="file" accept="video/*" multiple hidden>
+      <button type="button" class="btn primary music-pick" id="video-pick">选择本地视频</button>
+      <input id="video-search" class="media-search" type="search" placeholder="搜索视频名称" autocomplete="off">
+      <ul id="video-list" class="music-list"></ul>
+      <p id="video-empty" class="empty" hidden>还没有视频，点击上方按钮添加本地视频。</p>
+      <p id="video-no-match" class="empty" hidden>没有匹配的视频。</p>
+      <p id="video-error" class="form-error" hidden></p>
+      <div class="video-player" id="video-player" hidden>
+        <video id="video-el" controls playsinline preload="metadata"></video>
+        <div class="music-buttons">
+          <button type="button" id="video-prev" class="music-btn" aria-label="上一个">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6v12l-9-6z" fill="currentColor"/>
+              <rect x="5.4" y="5.6" width="2.2" height="12.8" rx="0.7" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" id="video-next" class="music-btn" aria-label="下一个">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6v12l9-6z" fill="currentColor"/>
+              <rect x="16.4" y="5.6" width="2.2" height="12.8" rx="0.7" fill="currentColor"/>
+            </svg>
+          </button>
+          <span id="video-now-name" class="video-now-name"></span>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="video-clear">清空列表</button>
+        <button type="button" class="btn ghost" id="video-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="diary-dialog">
+    <div class="diary-panel">
+      <h2>图文日记</h2>
+      <p class="music-hint">发表时会记录定位城市与当时的天气、心情和状态</p>
+      <label class="diary-field">
+        <span class="diary-label">今天想记录什么</span>
+        <textarea id="diary-content" maxlength="1000" placeholder="记录此刻的心情、天气或一件小事..."></textarea>
+        <span class="diary-count"><span id="diary-count">0</span>/1000</span>
+      </label>
+      <input id="diary-image-input" type="file" accept="image/*" multiple hidden>
+      <div class="diary-tools">
+        <button type="button" class="btn ghost" id="diary-image-btn">添加图片</button>
+        <span class="diary-image-hint">最多 9 张，每张不超过 5MB</span>
+      </div>
+      <ul id="diary-image-list" class="diary-image-list"></ul>
+      <div class="diary-section">
+        <span class="diary-label">心情</span>
+        <div id="diary-moods" class="diary-chips"></div>
+      </div>
+      <div class="diary-section">
+        <span class="diary-label">状态</span>
+        <div id="diary-statuses" class="diary-chips"></div>
+      </div>
+      <div class="diary-env">
+        <div class="diary-env-main">
+          <span id="diary-city" class="diary-env-city">正在定位...</span>
+          <span id="diary-weather" class="diary-env-weather">正在获取天气...</span>
+        </div>
+        <button type="button" class="diary-refresh" id="diary-refresh" title="重新定位">刷新</button>
+      </div>
+      <p id="diary-error" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="diary-close">关闭</button>
+        <button type="button" class="btn primary" id="diary-publish">发表</button>
+      </div>
+      <div class="diary-history">
+        <h3>我的日记</h3>
+        <ul id="diary-list" class="diary-list"></ul>
+        <p id="diary-empty" class="empty" hidden>还没有日记，写下第一篇吧。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="book-dialog">
+    <div class="book-panel">
+      <h2>小说阅读</h2>
+      <p class="music-hint">选择本机 TXT / EPUB 电子书，书架保存在本机浏览器中</p>
+      <input id="book-input" type="file" accept=".txt,.epub,.md,text/plain,application/epub+zip" multiple hidden>
+      <div class="book-toolbar">
+        <button type="button" class="btn primary music-pick" id="book-pick">选择本地电子书</button>
+        <input id="book-search" class="media-search" type="search" placeholder="搜索书名" autocomplete="off">
+      </div>
+      <ul id="book-list" class="music-list"></ul>
+      <p id="book-empty" class="empty" hidden>还没有电子书，点击上方按钮添加 TXT 或 EPUB。</p>
+      <p id="book-no-match" class="empty" hidden>没有匹配的电子书。</p>
+      <p id="book-error" class="form-error" hidden></p>
+      <div class="book-reader" id="book-reader" hidden>
+        <div class="book-reader-head">
+          <strong id="book-now-title">未打开</strong>
+          <select id="book-chapter" aria-label="章节"></select>
+        </div>
+        <article id="book-text" class="book-text"></article>
+        <div class="book-speak">
+          <button type="button" id="book-prev-ch" class="music-btn" aria-label="上一章">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" id="book-speak" class="music-btn music-play" aria-label="朗读">
+            <svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4l11 6.6-11 6.6z" fill="currentColor"/></svg>
+            <svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7.6" y="5.4" width="3.4" height="13.2" rx="0.9" fill="currentColor"/>
+              <rect x="13" y="5.4" width="3.4" height="13.2" rx="0.9" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" id="book-next-ch" class="music-btn" aria-label="下一章">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <label class="book-rate">
+            语速
+            <input id="book-rate" type="range" min="0.7" max="1.6" step="0.1" value="1">
+            <span id="book-rate-text">1.0x</span>
+          </label>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="book-clear">清空书架</button>
+        <button type="button" class="btn ghost" id="book-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="ledger-dialog">
+    <div class="ledger-panel">
+      <h2>家庭记账</h2>
+      <p class="music-hint">按渠道分类记录家庭收支，数据保存在本地</p>
+      <div class="ledger-month-bar">
+        <button type="button" class="btn ghost" id="ledger-prev-month" aria-label="上个月">上个月</button>
+        <input id="ledger-month" type="month" aria-label="记账月份">
+        <button type="button" class="btn ghost" id="ledger-next-month" aria-label="下个月">下个月</button>
+      </div>
+      <div id="ledger-summary" class="ledger-summary">
+        <div class="ledger-sum income"><span>收入</span><strong id="ledger-income">0.00</strong></div>
+        <div class="ledger-sum expense"><span>支出</span><strong id="ledger-expense">0.00</strong></div>
+        <div class="ledger-sum balance"><span>结余</span><strong id="ledger-balance">0.00</strong></div>
+      </div>
+      <div id="ledger-channel-bars" class="ledger-channel-bars"></div>
+      <form id="ledger-form" class="ledger-form">
+        <div class="diary-section">
+          <span class="diary-label">类型</span>
+          <div id="ledger-kinds" class="diary-chips"></div>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">金额</span>
+          <input id="ledger-amount" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="0.00" required>
+        </label>
+        <div class="diary-section">
+          <span class="diary-label">渠道</span>
+          <div id="ledger-channels" class="diary-chips"></div>
+        </div>
+        <div class="ledger-add-row" id="ledger-add-channel-row" hidden>
+          <input id="ledger-add-channel" type="text" maxlength="20" placeholder="新渠道名称，如京东白条">
+          <button type="button" class="btn ghost" id="ledger-add-channel-ok">添加</button>
+        </div>
+        <div class="diary-section">
+          <span class="diary-label">分类</span>
+          <div id="ledger-categories" class="diary-chips"></div>
+        </div>
+        <div class="ledger-add-row" id="ledger-add-category-row" hidden>
+          <input id="ledger-add-category" type="text" maxlength="20" placeholder="新分类名称，如宠物">
+          <button type="button" class="btn ghost" id="ledger-add-category-ok">添加</button>
+        </div>
+        <div class="ledger-row">
+          <label class="diary-field">
+            <span class="diary-label">日期</span>
+            <input id="ledger-day" type="date" required>
+          </label>
+          <label class="diary-field ledger-note-field">
+            <span class="diary-label">备注</span>
+            <input id="ledger-note" type="text" maxlength="200" placeholder="可选，如超市采购、水电费">
+          </label>
+        </div>
+        <p id="ledger-error" class="form-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="ledger-cancel" hidden>取消编辑</button>
+          <button type="button" class="btn ghost" id="ledger-close">关闭</button>
+          <button type="submit" class="btn primary" id="ledger-save">记一笔</button>
+        </div>
+      </form>
+      <div class="ledger-history">
+        <div class="ledger-history-head">
+          <h3>本月明细</h3>
+          <input id="ledger-search" class="media-search" type="search" placeholder="搜索备注、分类或渠道" autocomplete="off">
+        </div>
+        <ul id="ledger-list" class="ledger-list"></ul>
+        <p id="ledger-empty" class="empty" hidden>这个月还没有记账。</p>
+        <p id="ledger-no-match" class="empty" hidden>没有匹配的记录。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="asset-dialog">
+    <div class="ledger-panel">
+      <h2>我的资产</h2>
+      <p class="music-hint">记录房子、车子、存款、现金、负债和超过 100 元的物品，数据保存在本地</p>
+      <div id="asset-summary" class="ledger-summary">
+        <div class="ledger-sum income"><span>资产</span><strong id="asset-total">0.00</strong></div>
+        <div class="ledger-sum expense"><span>负债</span><strong id="asset-debt">0.00</strong></div>
+        <div class="ledger-sum balance"><span>净资产</span><strong id="asset-net">0.00</strong></div>
+      </div>
+      <div id="asset-kind-bars" class="ledger-channel-bars"></div>
+      <form id="asset-form" class="ledger-form">
+        <div class="diary-section">
+          <span class="diary-label">类型</span>
+          <div id="asset-kinds" class="diary-chips"></div>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">名称</span>
+          <input id="asset-name" type="text" maxlength="40" placeholder="如自住房、储蓄卡、笔记本电脑" required>
+        </label>
+        <label class="diary-field">
+          <span class="diary-label">金额</span>
+          <input id="asset-amount" type="number" min="0.01" max="999999999.99" step="0.01" placeholder="0.00" required>
+        </label>
+        <label class="diary-field">
+          <span class="diary-label">备注</span>
+          <input id="asset-note" type="text" maxlength="200" placeholder="可选，如位置、购买时间、估值说明">
+        </label>
+        <p id="asset-error" class="form-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="asset-cancel" hidden>取消编辑</button>
+          <button type="button" class="btn ghost" id="asset-close">关闭</button>
+          <button type="submit" class="btn primary" id="asset-save">记一笔</button>
+        </div>
+      </form>
+      <div class="ledger-history">
+        <div class="ledger-history-head">
+          <h3>资产明细</h3>
+          <input id="asset-search" class="media-search" type="search" placeholder="搜索名称、类型或备注" autocomplete="off">
+        </div>
+        <ul id="asset-list" class="ledger-list"></ul>
+        <p id="asset-empty" class="empty" hidden>还没有资产记录。</p>
+        <p id="asset-no-match" class="empty" hidden>没有匹配的记录。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="chore-dialog">
+    <div class="ledger-panel">
+      <h2>家务管理</h2>
+      <p class="music-hint">给家人布置扫地、拖地、洗碗、买菜、倒垃圾等家务，数据保存在本地</p>
+      <div id="chore-summary" class="ledger-summary">
+        <div class="ledger-sum balance"><span>全部</span><strong id="chore-total">0</strong></div>
+        <div class="ledger-sum expense"><span>待完成</span><strong id="chore-pending">0</strong></div>
+        <div class="ledger-sum income"><span>已完成</span><strong id="chore-done">0</strong></div>
+      </div>
+      <form id="chore-form" class="ledger-form">
+        <div class="diary-section">
+          <span class="diary-label">家务</span>
+          <div id="chore-kinds" class="diary-chips"></div>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">说明</span>
+          <input id="chore-title" type="text" maxlength="40" placeholder="可选，如客厅拖地、晚饭后洗碗">
+        </label>
+        <div class="ledger-row">
+          <label class="diary-field">
+            <span class="diary-label">负责人</span>
+            <select id="chore-member"></select>
+          </label>
+          <label class="diary-field">
+            <span class="diary-label">日期</span>
+            <input id="chore-day" type="date" required>
+          </label>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">备注</span>
+          <input id="chore-note" type="text" maxlength="200" placeholder="可选，如先扫地再拖地">
+        </label>
+        <p id="chore-error" class="form-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="chore-cancel" hidden>取消编辑</button>
+          <button type="button" class="btn ghost" id="chore-close">关闭</button>
+          <button type="submit" class="btn primary" id="chore-save">布置家务</button>
+        </div>
+      </form>
+      <div class="ledger-history">
+        <div class="ledger-history-head">
+          <h3>家务清单</h3>
+          <input id="chore-search" class="media-search" type="search" placeholder="搜索家务、负责人或备注" autocomplete="off">
+        </div>
+        <ul id="chore-list" class="ledger-list"></ul>
+        <p id="chore-empty" class="empty" hidden>还没有家务安排。</p>
+        <p id="chore-no-match" class="empty" hidden>没有匹配的记录。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="family-dialog">
+    <div class="ledger-panel">
+      <h2>家人管理</h2>
+      <p class="music-hint">记录家人姓名、关系、电话和生日，家务布置会用到这份名单</p>
+      <form id="family-form" class="ledger-form">
+        <label class="diary-field">
+          <span class="diary-label">姓名</span>
+          <input id="family-name" type="text" maxlength="20" placeholder="如爸爸、小明" required>
+        </label>
+        <div class="diary-section">
+          <span class="diary-label">关系</span>
+          <div id="family-relations" class="diary-chips"></div>
+        </div>
+        <div class="ledger-row">
+          <label class="diary-field">
+            <span class="diary-label">电话</span>
+            <input id="family-phone" type="text" maxlength="20" placeholder="可选">
+          </label>
+          <label class="diary-field">
+            <span class="diary-label">生日</span>
+            <input id="family-birthday" type="date">
+          </label>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">备注</span>
+          <input id="family-note" type="text" maxlength="200" placeholder="可选，如喜好、注意事项">
+        </label>
+        <p id="family-error" class="form-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="family-cancel" hidden>取消编辑</button>
+          <button type="button" class="btn ghost" id="family-close">关闭</button>
+          <button type="submit" class="btn primary" id="family-save">添加家人</button>
+        </div>
+      </form>
+      <div class="ledger-history">
+        <div class="ledger-history-head">
+          <h3>家人名单</h3>
+          <input id="family-search" class="media-search" type="search" placeholder="搜索姓名、关系或电话" autocomplete="off">
+        </div>
+        <ul id="family-list" class="ledger-list"></ul>
+        <p id="family-empty" class="empty" hidden>还没有家人信息。</p>
+        <p id="family-no-match" class="empty" hidden>没有匹配的记录。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="relative-dialog">
+    <div class="ledger-panel">
+      <h2>亲友管理</h2>
+      <p class="music-hint">记录亲戚朋友的姓名、关系、电话和生日，数据保存在本地</p>
+      <form id="relative-form" class="ledger-form">
+        <label class="diary-field">
+          <span class="diary-label">姓名</span>
+          <input id="relative-name" type="text" maxlength="20" placeholder="如张阿姨、老同学" required>
+        </label>
+        <div class="diary-section">
+          <span class="diary-label">关系</span>
+          <div id="relative-relations" class="diary-chips"></div>
+        </div>
+        <div class="ledger-row">
+          <label class="diary-field">
+            <span class="diary-label">电话</span>
+            <input id="relative-phone" type="text" maxlength="20" placeholder="可选">
+          </label>
+          <label class="diary-field">
+            <span class="diary-label">生日</span>
+            <input id="relative-birthday" type="date">
+          </label>
+        </div>
+        <label class="diary-field">
+          <span class="diary-label">备注</span>
+          <input id="relative-note" type="text" maxlength="200" placeholder="可选，如城市、往来说明">
+        </label>
+        <p id="relative-error" class="form-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="relative-cancel" hidden>取消编辑</button>
+          <button type="button" class="btn ghost" id="relative-close">关闭</button>
+          <button type="submit" class="btn primary" id="relative-save">添加亲友</button>
+        </div>
+      </form>
+      <div class="ledger-history">
+        <div class="ledger-history-head">
+          <h3>亲友名单</h3>
+          <input id="relative-search" class="media-search" type="search" placeholder="搜索姓名、关系或电话" autocomplete="off">
+        </div>
+        <ul id="relative-list" class="ledger-list"></ul>
+        <p id="relative-empty" class="empty" hidden>还没有亲友信息。</p>
+        <p id="relative-no-match" class="empty" hidden>没有匹配的记录。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="calc-dialog">
+    <div class="calc-panel">
+      <h2>计算器</h2>
+      <div class="calc-tabs" role="tablist" aria-label="计算器类型">
+        <button type="button" class="calc-tab is-active" data-calc-tab="basic">普通计算</button>
+        <button type="button" class="calc-tab" data-calc-tab="loan">贷款计算</button>
+      </div>
+      <div id="calc-basic">
+      <p class="music-hint">四则运算，计算历史保存在本地，最多 200 条</p>
+      <div class="calc-screen">
+        <div id="calc-expr" class="calc-expr"></div>
+        <div id="calc-display" class="calc-display">0</div>
+      </div>
+      <div id="calc-pad" class="calc-pad">
+        <button type="button" class="calc-key" data-calc="clear">C</button>
+        <button type="button" class="calc-key" data-calc="back">⌫</button>
+        <button type="button" class="calc-key" data-calc="percent">%</button>
+        <button type="button" class="calc-key op" data-calc="op" data-op="/">÷</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="7">7</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="8">8</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="9">9</button>
+        <button type="button" class="calc-key op" data-calc="op" data-op="*">×</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="4">4</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="5">5</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="6">6</button>
+        <button type="button" class="calc-key op" data-calc="op" data-op="-">−</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="1">1</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="2">2</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="3">3</button>
+        <button type="button" class="calc-key op" data-calc="op" data-op="+">+</button>
+        <button type="button" class="calc-key" data-calc="sign">±</button>
+        <button type="button" class="calc-key" data-calc="digit" data-digit="0">0</button>
+        <button type="button" class="calc-key" data-calc="dot">.</button>
+        <button type="button" class="calc-key eq" data-calc="eq">=</button>
+      </div>
+      <div class="calc-history">
+        <div class="calc-history-head">
+          <h3>计算历史</h3>
+          <button type="button" class="btn ghost" id="calc-history-clear">清空</button>
+        </div>
+        <ul id="calc-history-list" class="calc-history-list"></ul>
+        <p id="calc-history-empty" class="empty">还没有计算记录。</p>
+      </div>
+      </div>
+      <div id="calc-loan" hidden>
+        <p class="music-hint">按等额本息或等额本金计算月供、总利息与逐期还款计划</p>
+        <div class="loan-grid">
+          <label class="unit-field">
+            <span>贷款金额（万元）</span>
+            <input id="loan-amount" type="text" inputmode="decimal" placeholder="例如 100" autocomplete="off">
+          </label>
+          <label class="unit-field">
+            <span>年利率（%）</span>
+            <input id="loan-rate" type="text" inputmode="decimal" placeholder="例如 4.2" autocomplete="off">
+          </label>
+          <label class="unit-field">
+            <span>贷款期限（年）</span>
+            <input id="loan-years" type="text" inputmode="decimal" placeholder="例如 30" autocomplete="off">
+          </label>
+          <label class="unit-field">
+            <span>还款方式</span>
+            <select id="loan-method">
+              <option value="equal">等额本息</option>
+              <option value="principal">等额本金</option>
+            </select>
+          </label>
+        </div>
+        <div class="loan-actions">
+          <button type="button" class="btn ghost" id="loan-reset">重置</button>
+          <button type="button" class="btn primary" id="loan-calc">计算</button>
+        </div>
+        <p id="loan-error" class="form-error" hidden></p>
+        <div id="loan-result" class="loan-result" hidden>
+          <div id="loan-summary" class="loan-summary"></div>
+          <div class="loan-table-wrap">
+            <table class="loan-table">
+              <thead>
+                <tr><th>期数</th><th>月供</th><th>本金</th><th>利息</th><th>剩余本金</th></tr>
+              </thead>
+              <tbody id="loan-schedule"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="calc-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="unit-dialog">
+    <div class="unit-panel">
+      <h2>单位换算</h2>
+      <p class="music-hint">选类型，输入数值，即时换算到目标单位，并列出同类全部结果</p>
+      <div id="unit-cats" class="unit-cats" role="tablist" aria-label="换算类型"></div>
+      <div class="unit-grid">
+        <label class="unit-field">
+          <span>数值</span>
+          <input id="unit-value" type="text" inputmode="decimal" placeholder="输入数值" autocomplete="off">
+        </label>
+        <label class="unit-field">
+          <span>从</span>
+          <select id="unit-from"></select>
+        </label>
+        <label class="unit-field">
+          <span>到</span>
+          <select id="unit-to"></select>
+        </label>
+      </div>
+      <div class="unit-result">
+        <p>换算结果：<strong id="unit-output">—</strong></p>
+      </div>
+      <div class="unit-all">
+        <h3>同类全部换算</h3>
+        <ul id="unit-all-list" class="unit-all-list"></ul>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="unit-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="timer-dialog">
+    <div class="timer-panel">
+      <h2>计时器</h2>
+      <p class="music-hint">计时器和倒计时各最多 5 个，关闭窗口后仍继续走</p>
+      <div class="timer-section">
+        <div class="timer-section-head">
+          <h3>计时器</h3>
+          <button type="button" class="btn ghost" id="stopwatch-add">添加</button>
+        </div>
+        <ul id="stopwatch-list" class="timer-list"></ul>
+        <p id="stopwatch-empty" class="empty">还没有计时器。</p>
+      </div>
+      <div class="timer-section">
+        <div class="timer-section-head">
+          <h3>倒计时</h3>
+        </div>
+        <div class="timer-add-row">
+          <input id="countdown-h" type="number" min="0" max="99" value="0" aria-label="时">
+          <span>时</span>
+          <input id="countdown-m" type="number" min="0" max="59" value="5" aria-label="分">
+          <span>分</span>
+          <input id="countdown-s" type="number" min="0" max="59" value="0" aria-label="秒">
+          <span>秒</span>
+          <input id="countdown-ms" type="number" min="0" max="999" value="0" aria-label="毫秒">
+          <span>毫秒</span>
+          <button type="button" class="btn primary" id="countdown-add">添加</button>
+        </div>
+        <ul id="countdown-list" class="timer-list"></ul>
+        <p id="countdown-empty" class="empty">还没有倒计时。</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="timer-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="coin-dialog">
+    <div class="coin-panel">
+      <h2>抛硬币</h2>
+      <p class="music-hint">点抛一次，硬币翻转后给出正面或反面；下方记录最近 100 次</p>
+      <div class="coin-stage">
+        <div id="coin" class="coin" data-face="heads">
+          <div class="coin-face coin-heads">正</div>
+          <div class="coin-face coin-tails">反</div>
+        </div>
+      </div>
+      <p id="coin-result" class="coin-result">准备好了就抛</p>
+      <div class="coin-stats">
+        <div id="coin-history" class="coin-history">还没有记录</div>
+        <p id="coin-odds" class="coin-odds">近 100 次：正面 0（0%） 反面 0（0%）</p>
+      </div>
+      <label class="coin-sound">
+        <input id="coin-sound" type="checkbox" checked>
+        <span>抛硬币音效</span>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="coin-close">关闭</button>
+        <button type="button" class="btn primary" id="coin-flip">抛一次</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="idiom-dialog">
+    <div class="idiom-panel">
+      <h2>成语接龙</h2>
+      <p class="music-hint">下一成语的首字读音与上一成语末字读音相同即可（谐音可接）。词库含拼音和解释。</p>
+      <label class="qr-field">
+        <span>昵称（排行榜用）</span>
+        <input id="idiom-name" maxlength="12" placeholder="玩家">
+      </label>
+      <div class="kinship-seg" role="tablist" aria-label="成语接龙模式">
+        <button type="button" class="kinship-chip is-active" data-idiom-tab="play">接龙</button>
+        <button type="button" class="kinship-chip" data-idiom-tab="search">查询</button>
+        <button type="button" class="kinship-chip" data-idiom-tab="show">表演</button>
+        <button type="button" class="kinship-chip" data-idiom-tab="rank">前十排行</button>
+      </div>
+      <div id="idiom-search" hidden>
+        <label class="qr-field">
+          <span>查成语（汉字或拼音）</span>
+          <input id="idiom-q" maxlength="40" placeholder="例如 一帆风顺 或 yifanfengshun" autocomplete="off">
+        </label>
+        <p id="idiom-search-status" class="idiom-status">输入成语或拼音，支持谐音拼写</p>
+        <div id="idiom-search-list" class="idiom-search-list"></div>
+      </div>
+      <div id="idiom-show" hidden>
+        <p class="music-hint">输入第一个成语后点开始，自动谐音接龙；每条出现时高亮呼吸 3 遍并朗读。</p>
+        <label class="qr-field">
+          <span>起始成语</span>
+          <input id="idiom-show-start" maxlength="12" placeholder="例如 一帆风顺" autocomplete="off">
+        </label>
+        <p id="idiom-show-status" class="idiom-status">准备好后点开始表演</p>
+        <div id="idiom-show-current" class="idiom-current">
+          <p class="idiom-word">—</p>
+          <p class="idiom-py"></p>
+          <p class="idiom-expl"></p>
+        </div>
+        <div id="idiom-show-chain" class="idiom-chain"></div>
+        <div class="dialog-actions idiom-actions">
+          <button type="button" class="btn ghost" id="idiom-show-close">关闭</button>
+          <button type="button" class="btn ghost" id="idiom-show-stop" hidden>停止</button>
+          <button type="button" class="btn primary" id="idiom-show-start-btn">开始表演</button>
+        </div>
+      </div>
+      <div id="idiom-play">
+        <div class="kinship-row idiom-mode-row">
+          <span>玩法</span>
+          <div class="kinship-seg" role="radiogroup" aria-label="玩法">
+            <button type="button" class="kinship-chip is-active" data-idiom-mode="practice">练习</button>
+            <button type="button" class="kinship-chip" data-idiom-mode="count">限量</button>
+            <select id="idiom-count-select" class="idiom-opt" aria-label="限量个数">
+              <option value="10">10 个</option>
+              <option value="20" selected>20 个</option>
+              <option value="30">30 个</option>
+              <option value="50">50 个</option>
+              <option value="100">100 个</option>
+            </select>
+            <button type="button" class="kinship-chip" data-idiom-mode="time">限时</button>
+            <select id="idiom-time-select" class="idiom-opt" aria-label="限时时长">
+              <option value="1" selected>1 分钟</option>
+              <option value="2">2 分钟</option>
+              <option value="3">3 分钟</option>
+              <option value="5">5 分钟</option>
+              <option value="10">10 分钟</option>
+              <option value="15">15 分钟</option>
+              <option value="30">30 分钟</option>
+              <option value="60">1 小时</option>
+            </select>
+          </div>
+        </div>
+        <p id="idiom-status" class="idiom-status">点开始后给出开头成语</p>
+        <div id="idiom-current" class="idiom-current">
+          <p class="idiom-word">—</p>
+          <p class="idiom-py"></p>
+          <p class="idiom-expl"></p>
+        </div>
+        <label class="qr-field">
+          <span>下一成语</span>
+          <input id="idiom-input" maxlength="12" placeholder="输入四字成语，谐音可接" autocomplete="off">
+        </label>
+        <p id="idiom-error" class="form-error" hidden></p>
+        <div id="idiom-chain" class="idiom-chain"></div>
+        <div class="dialog-actions idiom-actions">
+          <button type="button" class="btn ghost" id="idiom-close">关闭</button>
+          <button type="button" class="btn ghost" id="idiom-skip">换开头</button>
+          <button type="button" class="btn ghost" id="idiom-end" hidden>结束</button>
+          <button type="button" class="btn primary" id="idiom-start">开始</button>
+          <button type="button" class="btn primary" id="idiom-submit" hidden>接龙</button>
+        </div>
+      </div>
+      <div id="idiom-rank" hidden>
+        <div class="idiom-rank-grid">
+          <section>
+            <h3>限量 <select id="idiom-rank-count-select" class="idiom-opt" aria-label="排行限量档">
+              <option value="10">10 个</option>
+              <option value="20" selected>20 个</option>
+              <option value="30">30 个</option>
+              <option value="50">50 个</option>
+              <option value="100">100 个</option>
+            </select> · 总时间越短越好</h3>
+            <ol id="idiom-rank-count" class="idiom-rank-list"></ol>
+          </section>
+          <section>
+            <h3>限时 <select id="idiom-rank-time-select" class="idiom-opt" aria-label="排行限时档">
+              <option value="1" selected>1 分钟</option>
+              <option value="2">2 分钟</option>
+              <option value="3">3 分钟</option>
+              <option value="5">5 分钟</option>
+              <option value="10">10 分钟</option>
+              <option value="15">15 分钟</option>
+              <option value="30">30 分钟</option>
+              <option value="60">1 小时</option>
+            </select> · 数量越多越好</h3>
+            <ol id="idiom-rank-time" class="idiom-rank-list"></ol>
+          </section>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="idiom-rank-close">关闭</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="zodiac-dialog">
+    <div class="zodiac-panel">
+      <h2>生肖查询</h2>
+      <p class="music-hint">按出生年份或年龄查生肖，也可按生肖反查年份。虚龄、实龄、周岁分开标明。</p>
+      <div class="kinship-seg" role="tablist" aria-label="查询方向">
+        <button type="button" class="kinship-chip is-active" data-zodiac-mode="forward">查生肖</button>
+        <button type="button" class="kinship-chip" data-zodiac-mode="reverse">按生肖反查</button>
+      </div>
+      <div id="zodiac-forward">
+        <div class="kinship-row">
+          <span>查询方式</span>
+          <div class="kinship-seg" role="radiogroup" aria-label="查询方式">
+            <button type="button" class="kinship-chip is-active" data-zodiac-by="year">出生年份</button>
+            <button type="button" class="kinship-chip" data-zodiac-by="age">年龄</button>
+          </div>
+        </div>
+        <label class="qr-field" id="zodiac-year-field">
+          <span>出生年份（公历）</span>
+          <input id="zodiac-year" type="number" min="1900" max="2100" inputmode="numeric" placeholder="例如 1996">
+        </label>
+        <div id="zodiac-age-wrap" hidden>
+          <label class="qr-field">
+            <span>年龄数字</span>
+            <input id="zodiac-age" type="number" min="0" max="150" inputmode="numeric" placeholder="例如 28">
+          </label>
+          <div class="kinship-row">
+            <span>年龄类型</span>
+            <div class="kinship-seg" role="radiogroup" aria-label="年龄类型">
+              <button type="button" class="kinship-chip is-active" data-zodiac-age-kind="xu">虚龄</button>
+              <button type="button" class="kinship-chip" data-zodiac-age-kind="shi">实龄</button>
+              <button type="button" class="kinship-chip" data-zodiac-age-kind="zhou">周岁</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="zodiac-reverse" hidden>
+        <div class="zodiac-keys" id="zodiac-keys"></div>
+      </div>
+      <div class="zodiac-note">
+        <p><strong>虚龄</strong>：出生即 1 岁，过公历新年加 1 岁（今年 - 出生年 + 1）</p>
+        <p><strong>实龄</strong>：今年减出生年（今年 - 出生年）</p>
+        <p><strong>周岁</strong>：过生日才满一岁；只填年份时与实龄相同</p>
+      </div>
+      <div id="zodiac-result" class="kinship-result">输入年份或年龄后显示结果</div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="zodiac-close">关闭</button>
+        <button type="button" class="btn primary" id="zodiac-query">查询</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="qr-dialog">
+    <div class="qr-panel">
+      <h2>二维码制作</h2>
+      <p class="music-hint">输入网址或文字，本地生成二维码，可下载 PNG</p>
+      <label class="qr-field">
+        <span>内容</span>
+        <textarea id="qr-text" rows="4" maxlength="1200" placeholder="例如 https:// 或一段文字"></textarea>
+      </label>
+      <div class="qr-grid">
+        <label class="qr-field">
+          <span>纠错</span>
+          <select id="qr-level">
+            <option value="L">L 7%</option>
+            <option value="M" selected>M 15%</option>
+            <option value="Q">Q 25%</option>
+            <option value="H">H 30%</option>
+          </select>
+        </label>
+        <label class="qr-field">
+          <span>尺寸</span>
+          <select id="qr-size">
+            <option value="4">小</option>
+            <option value="6" selected>中</option>
+            <option value="8">大</option>
+            <option value="10">更大</option>
+          </select>
+        </label>
+      </div>
+      <p id="qr-error" class="form-error" hidden></p>
+      <div class="qr-preview">
+        <img id="qr-image" alt="二维码预览" hidden>
+        <p id="qr-empty" class="empty">输入内容后自动生成</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="qr-close">关闭</button>
+        <button type="button" class="btn primary" id="qr-download" disabled>下载 PNG</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="kinship-dialog">
+    <div class="kinship-panel">
+      <h2>亲戚称呼计算器</h2>
+      <p class="music-hint">选自己的性别，再按关系往下点，算出该怎么称呼对方</p>
+      <div class="kinship-row">
+        <span>我的性别</span>
+        <div class="kinship-seg" role="radiogroup" aria-label="我的性别">
+          <button type="button" class="kinship-chip is-active" data-kin-sex="m">男</button>
+          <button type="button" class="kinship-chip" data-kin-sex="f">女</button>
+        </div>
+      </div>
+      <div class="kinship-path" id="kinship-path">我</div>
+      <div class="kinship-keys" id="kinship-keys"></div>
+      <div class="kinship-actions">
+        <button type="button" class="btn ghost" id="kinship-back">回退</button>
+        <button type="button" class="btn ghost" id="kinship-reset">清空</button>
+      </div>
+      <div class="kinship-result">
+        <p>称呼对方：<strong id="kinship-call">自己</strong></p>
+        <p>对方称呼我：<strong id="kinship-backcall">自己</strong></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="kinship-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="whiteboard-dialog">
+    <div class="whiteboard-panel">
+      <h2>白板</h2>
+      <p class="music-hint">先在输入框打字，再点白板放置；橡皮单击擦掉整项，按住拖动能擦掉局部</p>
+      <div class="whiteboard-text-row">
+        <label for="whiteboard-text-bar">文字</label>
+        <input id="whiteboard-text-bar" class="whiteboard-text-bar" maxlength="80" placeholder="在这里输入文字，然后点白板上的位置">
+      </div>
+      <div class="whiteboard-toolbar">
+        <div class="whiteboard-group" role="radiogroup" aria-label="工具">
+          <button type="button" class="whiteboard-tool is-active" data-wb-tool="text" title="文字">文字</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="pen-fine" title="细笔">细笔</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="pen-marker" title="马克笔">马克笔</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="pen-highlight" title="荧光笔">荧光笔</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="triangle" title="三角形">三角</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="square" title="正方形">正方形</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="rect" title="矩形">矩形</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="circle" title="圆形">圆形</button>
+          <button type="button" class="whiteboard-tool" data-wb-tool="ellipse" title="椭圆">椭圆</button>
+          <button type="button" class="whiteboard-tool eraser" data-wb-tool="eraser" title="橡皮">橡皮</button>
+        </div>
+        <div class="whiteboard-colors" role="radiogroup" aria-label="颜色">
+          <button type="button" class="whiteboard-color is-active" data-wb-color="#1f2937" style="--wb-swatch:#1f2937" title="墨黑"></button>
+          <button type="button" class="whiteboard-color" data-wb-color="#c45c26" style="--wb-swatch:#c45c26" title="赭石"></button>
+          <button type="button" class="whiteboard-color" data-wb-color="#c62828" style="--wb-swatch:#c62828" title="朱红"></button>
+          <button type="button" class="whiteboard-color" data-wb-color="#1565c0" style="--wb-swatch:#1565c0" title="钴蓝"></button>
+          <button type="button" class="whiteboard-color" data-wb-color="#2e7d32" style="--wb-swatch:#2e7d32" title="竹青"></button>
+        </div>
+        <button type="button" class="btn ghost" id="whiteboard-undo">撤销</button>
+        <button type="button" class="btn ghost" id="whiteboard-clear">清空</button>
+      </div>
+      <div class="whiteboard-stage" id="whiteboard-stage">
+        <canvas id="whiteboard-canvas"></canvas>
+        <p id="whiteboard-hint" class="whiteboard-hint">点这里放置文字</p>
+        <input id="whiteboard-text" class="whiteboard-text" maxlength="80" placeholder="输入文字后按回车" hidden>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="whiteboard-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="skin-dialog">
+    <div class="skin-panel">
+      <h2>换肤</h2>
+      <p class="music-hint">预置五套界面风格，可与右上角明暗模式一起使用</p>
+      <div id="skin-list" class="skin-list"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="skin-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="help-dialog">
+    <div class="help-panel">
+      <h2>帮助</h2>
+      <p class="music-hint">最近 10 个版本的更新记录</p>
+      <ol id="help-log" class="help-log"></ol>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="help-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="about-dialog">
+    <div class="about-panel">
+      <h2>关于</h2>
+      <p class="about-name">我的导航</p>
+      <p class="about-version">版本 <strong id="about-version">0.0.28</strong></p>
+      <p class="about-hint">数据保存在本地</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="about-close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="schedule-toast" class="schedule-toast" hidden></div>
+
+  <script src="sites.js?v=search128" charset="utf-8"></script>
+  <script src="pinyin.js?v=search128" charset="utf-8"></script>
+  <script src="lame.min.js?v=search128"></script>
+  <script src="qrcode.min.js?v=search128"></script>
+  <script src="app.js?v=search132" charset="utf-8"></script>
+</body>
+</html>

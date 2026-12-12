@@ -156,6 +156,14 @@
 **/.flutter-plugins
 **/.flutter-plugins-dependencies
 
+# Local private data
+nav.sqlite
+nav.sqlite-*
+icons.sqlite
+icons.sqlite-*
+uploads/
+.monkeycode/
+
 # Compressed files
 *.zip
 *.rar
